@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Agent Lab: setup guide</title>
+<meta name="description" content="How to connect your Agentforce voice agent to Voice Agent Lab for iPhone and Android.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="name" href="index.html"><img src="img/icon.png" alt="">Voice Agent Lab</a>
+<nav><a href="index.html">Guide</a> &nbsp; <a href="support.html">Support</a> &nbsp; <a href="privacy.html">Privacy</a></nav></header>
+<main>
+<h1>Voice Agent Lab: setup guide</h1>
+<p class="lead">Talk to your Agentforce voice agent from an iPhone or an Android phone, without placing a phone call. Prepare your Salesforce org once, paste one block of text into the app, and call the agent with one tap.</p>
+<p><a class="get" href="https://apps.apple.com/app/id6840328892">Get the app on the App Store</a><a class="get" href="https://play.google.com/store/apps/details?id=com.voicetester.mobile">Get it on Google Play</a><a class="screen" href="voice-agent-lab-guide.pdf">Download this guide as a PDF</a></p>
+
+<h2 id="before">Before you start</h2>
+<ul>
+<li>An org with an active, voice-enabled Agentforce Service agent.</li>
+<li>Admin access to Setup in that org.</li>
+<li>An iPhone on iOS 18.6 or later, or an Android phone on Android 10 or later.</li>
+</ul>
+<div class="need"><p><strong>Enhanced Chat v2 is required</strong> on the chat channel. Without a v2 deployment, the Agentforce Voice switch does not appear. Step 2 shows how to check and set it up.</p></div>
+<p>Nothing here changes the agent or its phone channel. To look around first, install the app and tap <strong>Try a sample conversation</strong>. It needs no org.</p>
+
+<h2 id="org">Part 1: Prepare the org</h2>
+<p>The app reaches the agent through an Enhanced Chat channel with Agentforce Voice turned on, and a Mobile deployment on that channel. All five steps are in Setup, on a computer.</p>
+
+<h3>Step 1: Find the chat channel that routes to your voice agent</h3>
+<ol>
+<li>In Setup, enter <strong>Messaging Settings</strong> in Quick Find and open it.</li>
+<li>Open the channel of type Messaging for In-App and Web (Enhanced Chat).</li>
+<li>Under <strong>Omni-Channel Routing</strong>, check that <strong>Routing Type</strong> is Agentforce Service Agent and <strong>Agentforce Service Agent</strong> is your voice agent.</li>
+</ol>
+<img class="shot" src="img/channel-g.png" alt="The channel page: deployments list, Agentforce Voice switch and Omni-Channel Routing">
+<p>If the org has no such channel, create one from Agentforce Builder: add the Enhanced Chat v2 connection to the agent and click New Channel. See <a href="https://help.salesforce.com/s/articleView?id=ai.service_agent_deploy_enhanced_chat_v2.htm&amp;type=5">Connect an Agent to Enhanced Chat v2</a> in Salesforce Help.</p>
+<p>If the channel routes to a different agent that someone still uses, do not re-point it. Create a separate channel for your voice agent.</p>
+
+<h3>Step 2: Make sure the channel has an Enhanced Chat v2 deployment</h3>
+<p>On the channel page, look at the <strong>Embedded Service Deployments</strong> list. If one row shows Client Version <strong>WebV2</strong>, skip to step 3. If not:</p>
+<ol>
+<li>In Setup, open <strong>Embedded Service Deployments</strong> and click <strong>New Deployment</strong>.</li>
+<li>Choose <strong>Enhanced Chat</strong>, then <strong>Web</strong>.</li>
+<li>Enter a name, a real domain (for example your company's site; <code>localhost</code> is rejected), and select the channel. Click <strong>Save</strong> and wait for the deployment page to open.</li>
+<li>On the deployment page, click <strong>Switch to V2</strong>, then <strong>Switch &amp; Publish</strong>.</li>
+</ol>
+<img class="shot" src="img/list-g.png" alt="The Embedded Service Deployments list with the New Deployment button">
+<p>Create a new deployment for this. Do not switch an existing V1 deployment that a site depends on.</p>
+
+<h3>Step 3: Turn on Agentforce Voice for the channel</h3>
+<ol>
+<li>Go back to <strong>Messaging Settings</strong> and open the channel.</li>
+<li>In the <strong>Agentforce Voice</strong> section, click <strong>Edit</strong>, turn the switch on, and click <strong>Save</strong>.</li>
+</ol>
+
+<h3>Step 4: Create a Mobile deployment</h3>
+<ol>
+<li>In Setup, open <strong>Embedded Service Deployments</strong> and click <strong>New Deployment</strong>.</li>
+<li>Choose <strong>Enhanced Chat</strong> and click <strong>Next</strong>.</li>
+<li>Choose <strong>Mobile</strong> and click <strong>Next</strong>. A Web deployment does not work with the app.</li>
+<li>Enter a name, for example Voice Tester Mobile, select the channel from step 1, and click <strong>Save</strong>. No domain is needed.</li>
+<li>Wait for the deployment page to open, then click <strong>Publish</strong>. Salesforce can take up to 10 minutes to finish.</li>
+</ol>
+<img class="shot half" src="img/w2-g.png" alt="New deployment wizard: choose Mobile">
+<img class="shot half" src="img/w3-g.png" alt="New deployment wizard: name and messaging channel">
+<img class="shot" src="img/mob-g.png" alt="The Mobile deployment page with the Publish button">
+
+<h3>Step 5: Copy the configuration for the app</h3>
+<ol>
+<li>On the Mobile deployment's page, scroll to the <strong>Mobile Configuration</strong> card and click <strong>Get Code File</strong>.</li>
+<li>On the Code Snippet page, click <strong>Copy to Clipboard</strong>.</li>
+</ol>
+<img class="shot" src="img/config-g.png" alt="The Code Snippet page with example values">
+<p>The text is not secret, but anyone who has it can chat with your agent, so share it only with your testers.</p>
+
+<h2 id="connect">Part 2: Connect and call</h2>
+<h3>Add the org to the app</h3>
+<p>Get the text from your computer to the phone: send it to yourself, or save it as a <code>.json</code> file in a cloud folder the phone can open (on iPhone, Universal Clipboard and iCloud Drive also work). Then, in the app:</p>
+<ol>
+<li>Tap <strong>+</strong> to open New connection.</li>
+<li>Tap <strong>Paste</strong>, or tap <strong>Import configuration file</strong> and pick the file.</li>
+<li>Give the connection a name you will recognise.</li>
+<li>Check <strong>My Domain URL</strong>. The app derives it from the messaging URL; correct it if your org's My Domain is different.</li>
+<li>Tap <strong>Save</strong>.</li>
+</ol>
+<div class="phones"><img src="img/new-g.png" alt="New connection screen with Paste and Import configuration file"><img src="img/edit-g.png" alt="The connection form filled with example values"></div>
+
+<h3 id="values">The values the app needs</h3>
+<p>Pasting fills everything here. Use this table to check the values or type them by hand. All five are required.</p>
+<div class="table"><table>
+<tr><th>Field</th><th>Example</th><th>Where to find it</th></tr>
+<tr><td>Name</td><td>Store assistant</td><td>Your choice. It only labels the connection.</td></tr>
+<tr><td>My Domain URL</td><td><code>https://mycompany.my.salesforce.com</code></td><td>Setup, My Domain</td></tr>
+<tr><td>Org ID</td><td><code>00D000000000001</code></td><td><code>OrganizationId</code> in the code file, or Setup, Company Information</td></tr>
+<tr><td>Deployment API name</td><td><code>Voice_Tester_Mobile</code></td><td><code>DeveloperName</code> in the code file</td></tr>
+<tr><td>Messaging URL</td><td><code>https://mycompany.my.salesforce-scrt.com</code></td><td><code>Url</code> in the code file</td></tr>
+</table></div>
+<p>Use the Mobile deployment from step 4, not the Web v2 one from step 2. The app needs no user name, password or token.</p>
+
+<h3>Call the agent</h3>
+<ol>
+<li>Tap <strong>Call the agent</strong>. The first time, read what is shared and tap <strong>Agree and continue</strong>, then allow microphone access.</li>
+<li>Talk. The agent's words also appear as captions.</li>
+<li>Tap <strong>X</strong> to hang up.</li>
+</ol>
+<div class="phones"><img src="img/home-g.png" alt="The main screen with Call the agent and Open text chat"><img src="img/call-g.png" alt="A call in progress with the agent's words as captions"></div>
+<p><strong>Open text chat</strong> opens a typed conversation with the same agent. <strong>Show as a phone call</strong> puts the call on the lock screen and keeps it running when you leave the app.</p>
+
+<h2 id="limits">Known limitations</h2>
+<ul>
+<li><strong>The agent's opening sentence is not spoken.</strong> It appears as a caption just before the audio connects. From your first sentence on, the agent speaks normally.</li>
+<li><strong>This is not the telephone network.</strong> The app does not test phone-line audio, routing by dialled number, or transfer to a human over telephony.</li>
+<li><strong>The agent does not get a caller number.</strong> Test flows that depend on it with a real phone call.</li>
+</ul>
+
+<h2 id="trouble">Troubleshooting</h2>
+<div class="table"><table>
+<tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td>The app couldn't connect, right after you tap Call or Open text chat</td><td>The configuration came from a Web deployment</td><td>Create a Mobile deployment (step 4) and paste its configuration</td></tr>
+<tr><td>"Something went wrong. Tap the screen to try again."</td><td>Agentforce Voice is off, or the deployment was published minutes ago</td><td>Check step 3, publish again, wait up to 10 minutes</td></tr>
+<tr><td>The channel page has no Agentforce Voice section</td><td>The channel has no Enhanced Chat v2 deployment</td><td>Do step 2, then reload the channel page</td></tr>
+<tr><td>"That isn't the configuration file"</td><td>Something else was on the clipboard</td><td>Copy the whole text from the Code Snippet page, including the braces</td></tr>
+<tr><td>Text chat works but the agent never joins</td><td>The channel does not route to your agent, or the agent is not active</td><td>Check step 1 and activate the agent</td></tr>
+<tr><td>The agent is silent when the call starts</td><td>Known limitation</td><td>Speak first</td></tr>
+</table></div>
+</main>
+<footer>Voice Agent Lab is an independent app. It is not affiliated with or endorsed by Salesforce. Agentforce and Salesforce are trademarks of Salesforce, Inc.</footer>
+</body>
+</html>
